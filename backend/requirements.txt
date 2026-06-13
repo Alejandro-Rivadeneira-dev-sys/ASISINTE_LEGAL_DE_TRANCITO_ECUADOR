@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+pdfplumber
+chromadb
+langchain-ollama
+sqlalchemy
+pydantic
+python-multipart

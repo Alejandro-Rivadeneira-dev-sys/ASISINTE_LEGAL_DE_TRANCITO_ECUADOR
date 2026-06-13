@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Paleta institucional Ecuador */
+  --navy-dark:   #0A1628;
+  --navy:        #1A2E52;
+  --navy-light:  #2A4A7F;
+  --gold:        #C9A84C;
+  --gold-hover:  #B8972D;
+  --gold-muted:  rgba(201, 168, 76, 0.12);
+  --gold-border: rgba(201, 168, 76, 0.35);
+
+  /* Fondo institucional claro */
+  --bg-primary:   #F4F6F9;
+  --bg-secondary: #FFFFFF;
+  --surface:      #FFFFFF;
+  --surface-hover: #EFF3F9;
+  --border:       #D4DCE8;
+  --border-active: #2A4A7F;
+
+  /* Texto */
+  --text-primary:   #0A1628;
+  --text-secondary: #3A5275;
+  --text-muted:     #7A90AC;
+  --text-inverse:   #FFFFFF;
+
+  /* Error */
+  --error:       #C0392B;
+  --error-muted: rgba(192, 57, 43, 0.08);
+
+  /* Tricolor Ecuador */
+  --ec-amarillo: #FFD100;
+  --ec-azul:     #003DA5;
+  --ec-rojo:     #CC0001;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--navy-light); border-radius: 2px; }
+
+/* ── Animations ────────────────────────────────────────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.animate-fade-in { animation: fade-in 0.2s ease-out forwards; }
+.animate-blink   { animation: blink 1s step-end infinite; }
+
+/* ── Tricolor Ecuador ──────────────────────────────────────────────────────── */
+.ec-tricolor {
+  height: 4px;
+  flex-shrink: 0;
+  background: linear-gradient(
+    to right,
+    var(--ec-amarillo) 0% 50%,
+    var(--ec-azul)     50% 75%,
+    var(--ec-rojo)     75% 100%
+  );
+}
+
+/* ── Header institucional ──────────────────────────────────────────────────── */
+.header-institucional {
+  background-color: var(--navy-dark);
+  border-bottom: 2px solid var(--gold);
+  color: var(--text-inverse);
+  flex-shrink: 0;
+}
+
+/* ── Sidebar ───────────────────────────────────────────────────────────────── */
+.sidebar-institucional {
+  background-color: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+}
+
+/* ── Case card ─────────────────────────────────────────────────────────────── */
+.case-card {
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  transition: background-color 150ms ease;
+}
+.case-card:hover {
+  background-color: var(--surface-hover);
+}
+.case-card--active {
+  background-color: var(--surface-hover);
+  border-left-color: var(--gold);
+}
+
+/* ── Chat bubbles ──────────────────────────────────────────────────────────── */
+.bubble-user {
+  background-color: var(--navy-dark);
+  color: var(--text-inverse);
+  border-radius: 1rem 0 1rem 1rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  max-width: 42rem;
+}
+
+.bubble-assistant {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 0 1rem 1rem 1rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  max-width: 42rem;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--gold);
+  color: var(--navy-dark);
+  font-weight: 700;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.625rem 1.5rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 100ms ease;
+  letter-spacing: 0.02em;
+}
+.btn-primary:hover   { background-color: var(--gold-hover); }
+.btn-primary:active  { transform: scale(0.97); }
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--navy);
+  font-weight: 500;
+  border: 1px solid var(--border-active);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.btn-secondary:hover {
+  background-color: var(--surface-hover);
+  color: var(--navy-dark);
+}
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── Source badge ──────────────────────────────────────────────────────────── */
+.badge-source {
+  display: inline-block;
+  background-color: var(--navy-dark);
+  color: var(--text-inverse);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+/* ── Input institucional ───────────────────────────────────────────────────── */
+.input-institucional {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  outline: none;
+  width: 100%;
+  transition: border-color 150ms ease;
+}
+.input-institucional:focus        { border-color: var(--border-active); }
+.input-institucional::placeholder { color: var(--text-muted); }
+.input-institucional:disabled     { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Prose legal (light theme) ─────────────────────────────────────────────── */
+.prose-legal {
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+.prose-legal p             { margin-bottom: 0.6rem; }
+.prose-legal p:last-child  { margin-bottom: 0; }
+.prose-legal strong        { color: var(--navy-dark); font-weight: 700; }
+.prose-legal em            { color: var(--text-secondary); }
+.prose-legal ul,
+.prose-legal ol            { margin-left: 1.25rem; margin-bottom: 0.6rem; }
+.prose-legal li            { margin-bottom: 0.2rem; }
+.prose-legal h1,
+.prose-legal h2,
+.prose-legal h3            { color: var(--navy-dark); font-weight: 700; margin-bottom: 0.4rem; }
+.prose-legal blockquote {
+  border-left: 2px solid var(--gold);
+  padding-left: 0.75rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+.prose-legal code {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  font-size: 0.8rem;
+  color: var(--navy);
+}
+
+/* ── Utility ───────────────────────────────────────────────────────────────── */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

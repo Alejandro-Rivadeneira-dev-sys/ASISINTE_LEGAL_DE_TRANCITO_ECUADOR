@@ -1,0 +1,47 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Base de datos SQLite (generada automáticamente al iniciar el backend) ─────
+backend/legal_cases.db
+*.db
+*.sqlite
+
+# ── ChromaDB (generado por scripts/ingest.py — NO incluir en el repo) ─────────
+chroma_db/
+
+# ── PDFs de las leyes (archivos grandes — agrégalos manualmente a data/) ──────
+*.pdf
+# Excepción: mantener la carpeta data/ en el repo
+!data/.gitkeep
+
+# ── Node.js / Next.js ────────────────────────────────────────────────────────
+frontend/node_modules/
+frontend/.next/
+frontend/.env
+frontend/.env.local
+frontend/.env*.local
+
+# ── Variables de entorno ─────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── IDEs / editores ──────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+npm-debug.log*
